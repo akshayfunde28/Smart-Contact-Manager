@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" xmlns:th="http:/www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+<link rel="stylesheet" href="" th:href="@{/css/style.css}" />
+	<meta charset="UTF-8" />
+	<title>DASHBOARD Page </title>
+</head>
+<body>
+<section class="d-flex justify-content-center align-items-center">
+<div class="d-flex justify-content-center align-items-center vh-100">
+
+<div class="text-center">
+        <!-- Profile Image -->
+        <div class="profile-border mt-3 text-center">
+            <img class="show_Profile" th:src="@{/images/contacts.png}" alt="Profile" />
+        </div>
+
+        <!-- Motivational Quotes -->
+        <div class="quotes-section mt-4 text-center" style="text-align: center;">
+            <blockquote class="blockquote">
+                <p class=	"mb-0">"Your network is your net worth."</p>
+            </blockquote>
+             
+        </div>
+
+        <!-- Add New Contact Button -->
+        <div class="mt-4 text-center" >
+            <a th:href="@{/user/addcontact}" class="btn btn-primary" style="padding: 10px 24px; font-size: 1.1rem;">
+                Add New Contact
+            </a>
+        </div>
+    </div>
+</div>
+    
+</section>
+
+	
+</body>
+</html>

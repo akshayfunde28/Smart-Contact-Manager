@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+    <link rel="stylesheet" href="" th:href="@{/css/style.css}" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    
+    <meta charset="UTF-8" />
+    <title>Show Contact </title>
+</head>
+<body>
+	<section>
+	
+	<div th:if="${user == null}" class="alert alert-danger" role="alert">
+        <h1>You don't have permission to see this contact !!!</h1>
+
+</div>
+	
+	<div class="box11 mr-3 mt-5 ">
+	
+	<div class="card1">
+	
+	<div class="image text-center">	  
+		<div class="profile-border mt-3">
+<img class="show_Profile" th:src="@{/images/contacts.png}" alt="Profile" />
+		</div>
+	   <div class="detail-box">
+  <div>
+    <h4>Name :- <span th:text="${user.name}"></span></h4>
+    <h4>Role :- <span th:text="' '+${user.role}"></span></h4>
+    <h4>Email ID :- <span th:text="${user.email}"></span></h4>
+  </div>
+</div>
+
+
+	</div>
+	<h3 class="ml-4">About</h3>
+	<p class="ml-5" th:text="${user.about}"></p>
+	 <div class="text-center">
+<!-- 	 		Blue Edit Button
+
+<a th:href="@{'/user/update/' + ${Con_Detail.cid}}" 
+   class="btn btn-link p-0 m-1 text-primary" title="Edit">
+  <i class="fas fa-edit"></i>
+</a>
+
+Red Delete Button
+<a th:onclick="|showDeleteConfirm(${Con_Detail.cid})|"
+   type="button" class="btn btn-link p-0 m-1 text-danger" title="Delete">
+
+  <i class="fas fa-trash"></i>
+</a> 
+
+-->
+
+	 </div>
+	</div>
+	
+	
+	</div>
+	
+	
+	</section>
+</body>
+</html>

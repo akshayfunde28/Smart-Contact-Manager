@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+    <link rel="stylesheet" href="" th:href="@{/css/style.css}" />
+    <meta charset="UTF-8" />
+    <title>Add Contact </title>
+</head>
+<body>
+
+<section class="px=0">
+    <div class="container">
+        <div class="row">
+            <!-- Centered form with 6-column width -->
+            <div class="col-md-6 mx-auto">
+           			<div>
+          				 <div th:if="${session.msg}" th:classappend="${'alert-'+session.msg.type}" class="#" role="alert">
+  								<h4 th:text="${session.msg.content}" style="color: #155724;"></h4>
+						 </div>
+						 <th:block  th:text="${@sessionhelper.removeMsg()}" ></th:block>
+          		  </div>
+          		  
+          		  
+            <h2 class="title">Add Contact</h2>
+                <form action="#" th:action="@{/user/process-contact}" method="post" enctype="multipart/form-data" th:object="${contact}">
+                    <div class="form-group">
+                        <label for="exampleInputPassword1">First Name</label>
+                        <input placeholder="Enter Name" name="name" required type="text" class="form-control" id="exampleInputPassword1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exampleInputPassword1">Last Name</label>
+                        <input placeholder="last Name" name="secondName" required type="text" class="form-control" id="exampleInputPassword1">
+                    </div>
+                    
+                     <div class="form-group">
+                        <label for="exampleInputEmail1">Email </label>
+                        <input placeholder="Enter Email" name="email" type="email" required class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                    </div>
+                    
+                     <div class="form-group">
+                        <label for="exampleInputPassword1">Work</label>
+                        <input placeholder="Enter Work" name="work" type="text" class="form-control" id="exampleInputPassword1">
+                    </div>
+                    
+                     <div class="form-group">
+                        <label for="exampleInputPassword1">Phone</label>
+                        <input placeholder="Enter Phone" name="phone" type="text" class="form-control" id="exampleInputPassword1" required>
+                    </div>
+                    
+                    <div class="form-group">
+  					<label for="description">Description</label>
+  						<textarea placeholder="Write about yourSelf" required name="description" id="description" rows="3" class="form-control" style="width: 100%;"></textarea>
+					</div>
+
+                    <div class="form-group">
+    					<label for="exampleFormControlFile1">Upload Photo</label>
+    					<input  name="Uploadimage" type="file" class="form-control-file" id="exampleFormControlFile1">
+  					</div>
+                   <div class="text-center">
+                           <button type="submit" class="btn btn-primary">Save Contact</button>
+
+                   </div>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

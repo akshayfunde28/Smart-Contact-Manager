@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" xmlns:th="http:/www.thymeleaf.org" th:replace="base::layout(~{::section})">
+<head>
+	<meta charset="UTF-8" />
+	<title>SignUp </title>
+	<link rel="stylesheet" href="" th:href="@{/css/style.css}" />
+</head>
+<body>
+			
+<section>
+			
+	<div class="col-md-6 offset-md-3 mt-3">
+			
+		<div class="my-card">
+			
+			<div th:if="${result}=='1'"   class="alert  alert-success" role="alert">
+  					<p class="text-center"  > Successfully Register !!!</p>
+					
+			</div>
+			<div th:if="${result}=='0'"   class="alert  alert-danger" role="alert">
+  					<p class="text-center"  th:text="${msg}" > Some thing went's wrong  !!!</p>
+					
+			</div> 
+			
+			
+			
+			 <!-- error of success msg alert 
+			 -->
+				<script th:if="${result == '0'}">
+    				alert("Something went wrong!");
+				</script>
+	 <!--
+				<script th:if="${result == '1'}">
+   						 alert("Successfully submitted!");
+				</script>
+ -->
+ 
+ 
+		
+		
+					<h1 class="text-center" style="color: #2c3e50; font-weight: bold; font-size: 38px; 
+   					    text-shadow: 1px 1px 2px rgba(0,0,0,0.2); 
+  				        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+     				    margin-bottom: 20px;">
+  							Register Here !!!
+					</h1>
+
+			<form th:action="@{/do_resister}" method="post" action="" th:object="${user}">
+					 
+				<div class="form-group">
+ 					 <label for="name_field">Name</label>
+ 					 <input type="text"
+ 					 name="name" 
+ 					 class="form-control" 
+ 					 th:classappend="${#fields.hasErrors('name') ? 'is-invalid' :''}"
+ 					 id="name_field" 
+ 					 aria-describedby="emailHelp" 
+ 					 placeholder="Enter Name"
+ 					 th:value="${user.name}"
+ 					 required
+ 					 />
+ 					 <div class="invalid-feedback" th:each="e : ${#fields.errors('name')}"
+ 					 th:text="${e}">
+      				</div>
+				</div>
+				
+					<div class="form-group">
+ 					 <label for="email_field">Email </label>    
+ 					 <input type="text" 
+ 					 name="email"
+ 					 class="form-control" 
+ 					 id="email_field" 
+ 					 aria-describedby="emailHelp" 
+ 					 placeholder="Enter Email"
+ 					 th:value="${user.email}"
+ 					 required>
+				</div>
+				
+				<div class="form-group"> 
+ 					 <label for="pass_field">Password</label>
+ 					 <input type="text" 
+ 					 name="password"
+ 					 class="form-control" 
+ 					 th:classappend="${#fields.hasErrors('password') ? 'is-invalid' :''}"
+ 					 id="pass_field" 
+ 					 aria-describedby="emailHelp" 
+ 					 placeholder="Enter Password"
+ 					 required>
+ 					  <div class="invalid-feedback" th:each="e : ${#fields.errors('password')}"
+ 					    th:text="${e}">
+      				  </div>
+				</div>
+				<div class="form-group">
+				<textarea  required name="about" th:value="${user.about}" placeholder="Enter Something About Your Self "  cols="50" rows="8" class="form-control"></textarea>
+				</div>
+				<div class="form-group text-center">
+					
+					<input type="checkbox" name="agreement" class="form-check-input" id="agreement" />
+					<lable for="agreement">Accept all terms and conditions </lable>
+				</div>
+				
+				<div class="text-center">
+					<button type="submit" class="btn bg-primary text-white " >Submit</button>
+					<button type="reset" class="btn btn-warning" >Reset</button>									
+				</div>
+					 
+					 
+			</form>
+		</div>
+			
+	</div>
+			
+</section>
+	 
+</body>
+</html>

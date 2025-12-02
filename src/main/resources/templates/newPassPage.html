@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Enter OTP</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        h2 {
+            color: #2c3e50;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        h2:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .otp-label {
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .otp-input-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        .otp-input {
+            width: 280px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px 15px;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        .otp-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            outline: none;
+        }
+        .otp-input::placeholder {
+            letter-spacing: normal;
+            color: #aaa;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 12px 30px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            width: 100%;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd1 0%, #6a4299 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <form th:action="@{/verificationDone}" method="post" class="card shadow-sm">
+   
+ 
+        <h2>Enter New Password</h2>
+         <div class="text-center" style="min-height: 20px;">
+    <h3 th:if="${error}" th:text="${error}" style="color: red; margin: 0;"></h3>
+</div>
+
+        <h3 th:text="${msg}" style="color: red;"></h3>
+
+        <!-- Username Field -->
+        <div class="form-group">
+            <label class="otp-label">Username</label>
+            <div class="otp-input-container">
+                <input type="text" 
+                       name="username" 
+                       class="otp-input"
+                       placeholder="Enter Username"
+                       required>
+            </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+            <label class="otp-label">Password</label>
+            <div class="otp-input-container">
+                <input type="password" 
+                       name="newPassword" 
+                       class="otp-input"
+                       placeholder="Enter New Password"
+                       required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Set Password
+        </button>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" xmlns:th="http:/www.thymeleaf.org" th:replace="base::layout(~{::section})">
+<head>
+	<meta charset="UTF-8" />
+	<title>login </title>
+	<link rel="stylesheet" href="" th:href="@{/css/style.css}" />
+</head>
+<body style="min-height:100vh;display:flex;justify-content:center;align-items:center;">
+			
+<section>
+			
+	<div class="col-md-6 offset-md-3 mt-3 ">
+			
+		<div class="my-card">
+			
+			<h1 class="text-center" style="color: #2c3e50; font-weight: bold; font-size: 38px; 
+   					    text-shadow: 1px 1px 2px rgba(0,0,0,0.2); 
+  				        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+     				    margin-bottom: 20px;">
+  							Login Here !!!
+					</h1>
+					
+					<div th:if="${param.logout}" class="alert alert-success">
+   							 You have been logged out successfully!
+					</div>
+					<div th:if="${param.error}" class="alert alert-danger">
+   							 Invalid username and password 
+   							 
+					</div>
+
+			<form th:action="@{/abc}" method="post" action="" >
+					 
+				<div class="form-group">
+ 					 <label for="name_field">UserName</label>
+ 					 <input type="text"
+ 					 name="username" 
+ 					 class="form-control" 
+ 					 id="name_field" 
+ 					 aria-describedby="emailHelp" 
+ 					 placeholder="Enter Name"
+ 					 required
+ 					 />
+ 					 
+				</div>
+				
+					<div class="form-group">
+ 					 <label for="email_field">Password </label>    
+ 					 <input type="password" 
+ 					 name="password"
+ 					 class="form-control" 
+ 					 id="email_field" 
+ 					 aria-describedby="emailHelp" 
+ 					 placeholder="Enter Password"
+ 					 required>
+				</div>
+				<div class="text-center">
+					<button type="submit" class="btn bg-primary text-white " >login</button>
+				 </div>
+				<div class="d-flex justify-content-end mt-3">
+    <a th:href="@{/forgot}" class="btn btn-link">
+        Forgot Password?
+    </a>
+</div>
+			</form>
+		</div>
+			
+	</div>
+			
+</section>
+	 
+</body>
+</html>

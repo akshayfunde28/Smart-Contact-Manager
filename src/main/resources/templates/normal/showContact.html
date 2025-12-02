@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+    <link rel="stylesheet" href="" th:href="@{/css/style.css}" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    
+    <meta charset="UTF-8" />
+    <title>Add Contact </title>
+</head>
+<body>
+
+		<section>
+		
+		<div class="box1 mr-3 mt-3 " >
+		<h2 class="text-center" style="margin-top: 20px; margin-bottom: 20px; color: #333; font-weight: 600;"> Your Contact</h2>
+				
+				<div class="search my-2 mx-2 text-center">
+    				<input type="text" placeholder="Search Your Contacts" style="width: 60%;" />
+    				<div class="search-result text-center">
+    				
+    				</div>
+				</div>
+
+				
+				
+		<table class="table">
+  			<thead>
+    			<tr>
+      			<th scope="col">Sr.No</th>
+      			<th scope="col">Name</th>
+      			<th scope="col">Email</th>
+      			<th scope="col">Phone</th>
+      			<th scope="col">Action</th>
+    			</tr>
+  			</thead>
+  			<tbody>
+    			<tr th:each=" c: ${contacts}">
+      			<th scope="row" th:text="${'SCM25'+c.cid}">1</th>	
+      			<td>
+      			<img class="my_profile" src="" th:src="@{'/images/' + ${c.image}}" alt="Profile" />
+      			<span th:text="${c.name}"></span>
+      			</td>
+      			<td >
+      			<a href="#" th:href="@{'/user/contact/'+${c.cid}}">
+      			<span  th:text="${c.email}"></span>
+      			</a>
+      			</td>
+      			<td  th:text="'+91 '+${c.phone}"></td>
+      			<td>
+   					 <a th:href="@{'/user/update/' + ${c.cid}}" 
+   class="btn btn-link p-0 m-1 text-primary" title="Edit">
+  <i class="fas fa-edit"></i>
+</a>
+
+<a th:onclick="|showDeleteConfirm(${c.cid})|"
+   type="button" class="btn btn-link p-0 m-1 text-danger" title="Delete">
+
+  <i class="fas fa-trash"></i>
+</a>
+				</td>
+	    </tr>
+   
+  			</tbody>
+		</table>
+				<nav aria-label="Page navigation example">
+  <ul class="pagination" >
+
+    <!-- Previous Button -->
+    <li th:if="${currentPage != 0}" class="page-item">
+      <a class="page-link" th:href="@{'/user/showContact/' + ${currentPage - 1}}">Previous</a>
+    </li>
+
+    <!-- Page Numbers -->
+    <li th:each="i : ${#numbers.sequence(1, totalpages)}"
+        th:classappend="${currentPage == i - 1} ? 'active'" 
+        class="page-item">
+      <a class="page-link"
+         th:href="@{'/user/showContact/' + ${i - 1}}"
+         th:text="${i}"></a>
+    </li>
+
+    <!-- Next Button -->
+    <li th:if="${currentPage + 1 != totalpages}" class="page-item">
+      <a class="page-link" th:href="@{'/user/showContact/' + ${currentPage + 1}}">Next</a>
+    </li>
+
+  </ul>
+</nav>
+
+		
+		
+		</div>
+		
+		
+		</section>
+	
+</body>
+</html>
